@@ -1,6 +1,7 @@
 package io.lampyr.glasses.glasses
 
 import android.view.KeyEvent
+import java.time.LocalDateTime
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -89,5 +90,12 @@ class IoHudTest {
         val data = SampleIoHudData(); val out = mutableListOf<List<String>>()
         val h = IoHud(data) { out += it }; h.start(); repeat(7) { h.onKey(IoKey.RIGHT) }
         assertEquals(8, out.size); assertTrue(out.all { it.size == 7 && it.all { r -> r.length == 26 } })
+    }
+    @Test fun sampleClockReadsTwelveHourTime() {
+        fun at(hour: Int, minute: Int) = SampleIoHudData { LocalDateTime.of(2026, 12, 5, hour, minute) }.time()
+        assertEquals("09:41", at(9, 41)); assertEquals("02:30", at(14, 30))
+        assertEquals("12:05", at(0, 5))      // midnight hour is 12
+        assertEquals("12:00", at(12, 0))     // noon
+        assertEquals("11:59", at(23, 59))
     }
 }

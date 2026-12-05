@@ -16,7 +16,7 @@ import kotlinx.coroutines.launch
  * clock. Nod and the other apps replace this behind [IoHudData]; nothing here is a designed or final data source.
  */
 class SampleIoHudData(private val now: () -> LocalDateTime = { LocalDateTime.now() }) : IoHudData {
-    override fun time() = "%02d:%02d".format(now().hour, now().minute)
+    override fun time() = "%02d:%02d".format(((now().hour + 11) % 12) + 1, now().minute)
     override fun weekday() = now().dayOfWeek.getDisplayName(TextStyle.SHORT, Locale.ENGLISH).uppercase()
     override fun date() = "${now().dayOfMonth} ${now().month.getDisplayName(TextStyle.SHORT, Locale.ENGLISH).uppercase()}"
     override fun home(): IoHomeState = IoHomeState.Urgent("Merge PR #248?", "12m", urgent = 1, queued = 3)
