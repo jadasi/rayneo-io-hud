@@ -137,7 +137,8 @@ test('health hides metrics without real samples instead of reporting zero', () =
 
 async function reportContext(t, { now, fetch, config = {} } = {}) {
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'gateway-report-'));
-  const store = createStore(path.join(dir, 'store'));
+  // Same fixed clock as the app, or the store prunes the test's notifications by the real date.
+  const store = createStore(path.join(dir, 'store'), { now: () => now.value });
   const drop = path.join(dir, 'glasses'), runs = path.join(dir, 'runs');
   await fs.mkdir(drop); await fs.mkdir(runs);
   const secrets = { get: async () => 'fake-secret' };
