@@ -81,6 +81,8 @@ class DisplayExperimentsSection(private val activity: Activity, root: Stack, pri
                 // Provisional UI (BYT-780): a function handle for the iO glyph tests, not a designed screen.
                 step("2b", "iO block test T1", "Solid 26x7 fill. Pass: one solid green rectangle, no lines or gaps.") { run("frame", mapOf("id" to "T1")) }
                 add(context.button("iO clock test T2") { run("frame", mapOf("id" to "T2")) })
+                // Provisional UI (BYT-781): starts the iO Home and apps view on the glasses; keys are OK/BACK plus left/right.
+                step("2c", "iO Home and apps view", "Home clock and apps strip with sample data. OK opens, BACK returns to Home, left and right move along the strip. Stop below restores the normal display.") { run("io") }
                 add(context.divider())
                 step("3a", "Notification app icons", "Cycles through ${DisplayExperiments.apps.size} stock app icons. Changes the stock notification card.") {
                     run("notif", mapOf("app" to DisplayExperiments.apps[appIndex])); appIndex = (appIndex + 1) % DisplayExperiments.apps.size
