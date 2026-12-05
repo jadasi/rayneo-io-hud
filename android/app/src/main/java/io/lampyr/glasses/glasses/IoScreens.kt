@@ -16,14 +16,23 @@ object IoText {
     fun right(s: String, width: Int) = s.takeLast(width).padStart(width)
 }
 
-/** The seven positions of the wrapping strip. Index 0 is Home; the six cards follow. Names obey [IoGrid.APP_NAME_MAX]. */
+/** The seven positions of the strip. Index 0 is Home; the six cards follow. Names obey [IoGrid.APP_NAME_MAX]. */
 object IoApps {
     val NAMES: List<String> = listOf("HOME", "NOD", "CHATS", "TODOS", "CAPTION", "WEATHER", "SCRIPT").onEach { IoGrid.appName(it) }
     val SIZE get() = NAMES.size
     const val OPEN_LABEL = "OK=OPEN"
 
-    /** Wraps in both directions, so Home is one left-press from SCRIPT and one right-press from NOD. */
-    fun step(index: Int, delta: Int) = ((index + delta) % SIZE + SIZE) % SIZE
+    /**
+     * Home (0) is an entry point, not a card in the cycle (BYT-787): LEFT and RIGHT from Home enter the apps
+     * view at the card on that side, and from a card they move to another card, wrapping around the six cards,
+     * so NOD's left neighbour is SCRIPT and Home is never reached by a direction. BACK is the only way back
+     * to Home.
+     */
+    fun step(index: Int, delta: Int): Int = when {
+        delta == 0 -> index
+        index == 0 -> if (delta > 0) 1 else SIZE - 1
+        else -> ((index - 1 + delta) % (SIZE - 1) + (SIZE - 1)) % (SIZE - 1) + 1
+    }
 }
 
 sealed interface IoHomeState {

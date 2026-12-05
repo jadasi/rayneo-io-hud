@@ -1,4 +1,6 @@
-# Verbatim from BYT-778 `mockups` (rev 2), section 10. One block per screen, rows between | |.
+# From BYT-778 `mockups` (rev 2), section 10. One block per screen, rows between | |.
+# BYT-787: A1, A6 and A8 row 7 now name the card's real neighbours - cards cycle without Home, so NOD's left
+# neighbour is SCRIPT and SCRIPT's right neighbour is NOD. Every other row is verbatim.
 ## H1
 |███ ███   █ █   █      THU|
 |█ █ █ █ █ █ █   █    4 DEC|
@@ -54,7 +56,7 @@
 |Merge PR #248?            |
 |12m  from Reviewer        |
 |                          |
-|<HOME               CHATS>|
+|<SCRIPT             CHATS>|
 ## A2
 |CHATS 2/6          OK=OPEN|
 |                          |
@@ -94,7 +96,7 @@
 |ready at line 1           |
 |inside, L/R seeks lines   |
 |                          |
-|<WEATHER             HOME>|
+|<WEATHER              NOD>|
 ## A7
 |CHATS 2/6          OK=OPEN|
 |                          |
@@ -110,7 +112,7 @@
 |Merge PR #248?            |
 |may have been answered    |
 |                          |
-|<HOME               CHATS>|
+|<SCRIPT             CHATS>|
 ## O1
 |URGENT             due 12m|
 |Merge PR #248?            |
