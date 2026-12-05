@@ -31,6 +31,11 @@ class DisplayExperimentController(context: Context, private val transport: () ->
                     require(page >= 0) { "page must be nonnegative" }
                     real.showGlyphExperimentAndWait(DisplayExperiments.glyphPage(page, rows, cols))
                 }
+                "frame" -> {
+                    val id = (args["id"] ?: "").uppercase()
+                    val build = requireNotNull(IoGrid.testFrames[id]) { "id must be one of ${IoGrid.testFrames.keys}" }
+                    real.showGlyphExperimentAndWait(build())
+                }
                 "notif" -> {
                     val category = args["category"]?.toInt() ?: 0
                     require(category in 0..33) { "category must be 0..33" }
