@@ -1,0 +1,161 @@
+# Verbatim from BYT-778 `mockups` (rev 2), section 10. One block per screen, rows between | |.
+## H1
+|███ ███   █ █   █      THU|
+|█ █ █ █ █ █ █   █    4 DEC|
+|█ █ ███   ███   █         |
+|█ █   █ █   █   █ 1 URGENT|
+|███ ███     █   █ 3 QUEUED|
+|Merge PR #248?            |
+|due in 12m         OK=OPEN|
+## H2
+|███ ███   █ █   █      THU|
+|█ █ █ █ █ █ █   █    4 DEC|
+|█ █ ███   ███   █         |
+|█ █   █ █   █   █         |
+|███ ███     █   █         |
+|All clear                 |
+|< APPS              APPS >|
+## H3
+|███ ███   █ █   █      THU|
+|█ █ █ █ █ █ █   █    4 DEC|
+|█ █ ███   ███   █         |
+|█ █   █ █   █   █ 2 URGENT|
+|███ ███     █   █ 7 QUEUED|
+|Approve spend 4,200 GBP   |
+|4m  +1 urgent      OK=OPEN|
+## H4
+|███ ███   █ █   █      THU|
+|█ █ █ █ █ █ █   █    4 DEC|
+|█ █ ███   ███   █         |
+|█ █   █ █   █   █  NO DATA|
+|███ ███     █   █ at 09:39|
+|Nod is unreachable        |
+|retry 10s  last ok 09:39  |
+## H5
+|### ###   # #   #      THU|
+|# # # # # # #   #    4 DEC|
+|# # ###   ###   #         |
+|# #   # #   #   # 1 URGENT|
+|### ###     #   # 3 QUEUED|
+|Merge PR #248?            |
+|due in 12m         OK=OPEN|
+## H6
+| _   _                 THU|
+|| | |_| . |_|   |    4 DEC|
+||_|  _| .   |   | 1 URGENT|
+|                          |
+|! Merge PR #248?       12m|
+|  Approve spend 4,200     |
+|OK=OPEN            +2 more|
+## A1
+|NOD 1/6            OK=OPEN|
+|                          |
+|1 URGENT   3 WAITING      |
+|Merge PR #248?            |
+|12m  from Reviewer        |
+|                          |
+|<HOME               CHATS>|
+## A2
+|CHATS 2/6          OK=OPEN|
+|                          |
+|4 NEW  2 CHATS            |
+|Anna  on my way, 10 min   |
+|Mum   call me when free   |
+|                          |
+|<NOD                TODOS>|
+## A3
+|TODOS 3/6          OK=OPEN|
+|                          |
+|3 TODAY  1 OVERDUE        |
+|! Call the bank           |
+|  Ship the iO mockups     |
+|                          |
+|<CHATS            CAPTION>|
+## A4
+|CAPTION 4/6        OK=OPEN|
+|                          |
+|LIVE  12s ago             |
+|...so we ship Thursday    |
+|and I will tell Anna.     |
+|                          |
+|<TODOS            WEATHER>|
+## A5
+|WEATHER 5/6        OK=OPEN|
+|                          |
+|4C RAIN   H 7C  L 1C      |
+|10 11 12 13 14 15 16      |
+|██ ██ ██ ██               |
+|                          |
+|<CAPTION           SCRIPT>|
+## A6
+|SCRIPT 6/6         OK=OPEN|
+|                          |
+|Board update  12 lines    |
+|ready at line 1           |
+|inside, L/R seeks lines   |
+|                          |
+|<WEATHER             HOME>|
+## A7
+|CHATS 2/6          OK=OPEN|
+|                          |
+|0 NEW                     |
+|                          |
+|nothing since 08:10       |
+|                          |
+|<NOD                TODOS>|
+## A8
+|NOD 1/6            OK=OPEN|
+|                          |
+|NO DATA  last 09:39       |
+|Merge PR #248?            |
+|may have been answered    |
+|                          |
+|<HOME               CHATS>|
+## O1
+|URGENT             due 12m|
+|Merge PR #248?            |
+|Ships the setting page    |
+|                          |
+|[███████████             ]|
+|                          |
+|OK = Merge   BACK = Wait  |
+## O2
+|NOD                 due 2h|
+|Which psalter setting     |
+|should lead the hub?      |
+|                          |
+|[███                     ]|
+|                          |
+|4 answers - use the phone |
+## O3
+|SENT             undo 1:47|
+|Merge PR #248?            |
+|Answered: Merge           |
+|                          |
+|[█████████████████████   ]|
+|                          |
+|BACK = undo      OK = next|
+## O4
+|URGENT              due 2h|
+|Approve spend 4,200 GBP   |
+|or reject it?             |
+|                          |
+|[████                    ]|
+|                          |
+|both commit - use phone   |
+## T1
+|██████████████████████████|
+|██████████████████████████|
+|██████████████████████████|
+|██████████████████████████|
+|██████████████████████████|
+|██████████████████████████|
+|██████████████████████████|
+## T2
+|███ ███   █ █   █         |
+|█ █ █ █ █ █ █   █         |
+|█ █ ███   ███   █         |
+|█ █   █ █   █   █         |
+|███ ███     █   █         |
+|                          |
+|reads 09:41 = clock ok    |

@@ -181,8 +181,12 @@ class InputEngine(
         talkUp()
     }
 
+    /** While the iO HUD is up, its keys (OK, BACK, LEFT, RIGHT; see [io.lampyr.glasses.glasses.IoKeys]) go here instead of the normal actions. */
+    @Volatile var ioKeys: ((io.lampyr.glasses.glasses.IoKey) -> Unit)? = null
+
     fun press(id: String, logicalDir: Boolean = true) {
         if (id !in BIND) return
+        ioKeys?.let { sink -> io.lampyr.glasses.glasses.IoKeys.fromLetter(id)?.let { confirmDown(); sink(it); return } }
         confirmDown()
         val letter = if (logicalDir) id else logical(id)
         lastKeyEvent = "press letter=$letter source=$source"

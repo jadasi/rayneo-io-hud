@@ -10,6 +10,7 @@ class DisplayExperimentController(context: Context, private val transport: () ->
     private val log = DisplayExperimentLog(context)
     private var label = "No experiment selected"
     fun readLog() = log.read()
+    private var ioSession: IoHudSession? = null
     fun record(result: String, note: String = "") {
         require(result in setOf("PASS", "FAIL", "UNKNOWN")) { "result must be PASS, FAIL or UNKNOWN" }
         log.add(label, "$result $note")
@@ -17,7 +18,7 @@ class DisplayExperimentController(context: Context, private val transport: () ->
     suspend fun execute(step: String, args: Map<String, String> = emptyMap()): String {
         if (step == "log") return readLog()
         if (step == "record") { record(args["result"] ?: "UNKNOWN", args["note"].orEmpty()); return readLog() }
-        if (step == "stop") { transport()?.endDisplayExperiment(); log.add(label, "Stopped; app output restored"); return "Stopped" }
+        if (step == "stop") { ioSession?.stop(); ioSession = null; transport()?.endDisplayExperiment(); log.add(label, "Stopped; app output restored"); return "Stopped" }
         val real = transport()
         check(real?.connected == true) { "Connect glasses first" }
         label = "$step ${args.filterKeys { it != "note" }}"
@@ -35,6 +36,12 @@ class DisplayExperimentController(context: Context, private val transport: () ->
                     val id = (args["id"] ?: "").uppercase()
                     val build = requireNotNull(IoGrid.testFrames[id]) { "id must be one of ${IoGrid.testFrames.keys}" }
                     real.showGlyphExperimentAndWait(build())
+                }
+                "io" -> {
+                    ioSession?.stop()
+                    // Take the display once with a blank 26x7 frame, then every frame is a plain grid update.
+                    real.showGlyphExperimentAndWait(List(IoGrid.ROWS) { IoGrid.pad("") })
+                    ioSession = IoHudSession(io.lampyr.glasses.service.GlassesService.instance?.controllerInput(), { real.showGrid(it, IO_HOLD_MS) }).also { it.start() }
                 }
                 "notif" -> {
                     val category = args["category"]?.toInt() ?: 0
@@ -58,4 +65,5 @@ class DisplayExperimentController(context: Context, private val transport: () ->
         } catch (e: Exception) { log.add(label, "ERROR ${e.message}"); throw e }
         return "Requested. Inspect glasses, then record the result."
     }
+    private companion object { const val IO_HOLD_MS = 600_000L }
 }
