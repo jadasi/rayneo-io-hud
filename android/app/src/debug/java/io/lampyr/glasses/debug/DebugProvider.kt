@@ -395,7 +395,7 @@ internal class DebugBridge(private val context: Context) {
             "/glasses/testdisplay" to "Setup test grid", "/glasses/notify?title=TEXT&body=TEXT&appId=PKG&category=0" to "Stock notification",
             "/glasses/reclaim" to "Reclaim display", "/glasses/mic?on=1|0" to "Meter-only mic test",
             "/glasses/send?business=N&type=N&json=OBJECT&channel=rfcomm|ble" to "Stock probe through guarded authenticated write boundary",
-            "/experiment/firmware" to "Firmware query", "/experiment/glyph?page=0" to "Glyph ruler", "/experiment/notif?app=PKG|category=N" to "Icon probe",
+            "/experiment/firmware" to "Firmware query", "/experiment/glyph?page=0" to "Glyph ruler", "/experiment/frame?id=T1|T2" to "iO glyph test frame", "/experiment/notif?app=PKG|category=N" to "Icon probe",
             "/experiment/weather?code=100" to "Weather icon", "/experiment/widget?install=1|0" to "Minimal widget", "/experiment/pattern?kind=tvp2|glassly&force=0|1" to "Capability-gated raster pattern",
             "/experiment/stop" to "Restore app display", "/experiment/record?result=PASS|FAIL|UNKNOWN&note=TEXT" to "Record observation", "/experiment/log" to "Experiment log",
             "/clock?op=timer.start&duration=10s&label=Test" to "Run a Clock op (timer.*, stopwatch.*, alarm.*) like the assistant", "/service/start" to "Start service", "/service/reload" to "Reload data session", "/open?screen=NAME" to "Open app screen", "/help" to "Endpoint list; timeoutMs overrides default 15-second command budget",

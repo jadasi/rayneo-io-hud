@@ -78,6 +78,10 @@ class DisplayExperimentsSection(private val activity: Activity, root: Stack, pri
                     glyph = (glyph + 1) % ((DisplayExperiments.glyphRows.size + rows - 1) / rows)
                 }
                 add(context.divider())
+                // Provisional UI (BYT-780): a function handle for the iO glyph tests, not a designed screen.
+                step("2b", "iO block test T1", "Solid 26x7 fill. Pass: one solid green rectangle, no lines or gaps.") { run("frame", mapOf("id" to "T1")) }
+                add(context.button("iO clock test T2") { run("frame", mapOf("id" to "T2")) })
+                add(context.divider())
                 step("3a", "Notification app icons", "Cycles through ${DisplayExperiments.apps.size} stock app icons. Changes the stock notification card.") {
                     run("notif", mapOf("app" to DisplayExperiments.apps[appIndex])); appIndex = (appIndex + 1) % DisplayExperiments.apps.size
                 }
