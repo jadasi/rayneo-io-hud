@@ -18,12 +18,13 @@ class RenderingAudioTest {
         assertEquals('Ａ', renderer.wireText(text).first())
         renderer.written()
         val second = renderer.wireText(text)
-        assertEquals("\u3000$text", second)
+        assertEquals(text, second) // Font 1: no first-row prefix on first frame or refresh - the BYT-787 board run clipped and overflowed prefixed font 1 frames.
         assertEquals('Ｂ', second.split('\n')[1].first()) // No prefix on each row.
         renderer.reset(); assertEquals(text, renderer.wireText(text))
         renderer.configure(2, 100, 5)
         assertTrue(renderer.content(listOf("A")).split('\n').all { it.length == 20 })
         assertEquals(5, renderer.content(emptyList()).split('\n').size)
+        renderer.written(); assertEquals("\u3000$text", renderer.wireText(text)) // The prefix stays font 2 only.
     }
     @Test fun fakeClockAndSinkPacingDropsStaleAndDeduplicates() {
         var now = 0L

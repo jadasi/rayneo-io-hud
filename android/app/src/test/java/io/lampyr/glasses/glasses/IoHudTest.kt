@@ -1,6 +1,7 @@
 package io.lampyr.glasses.glasses
 
 import android.view.KeyEvent
+import java.time.LocalDateTime
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -39,15 +40,25 @@ class IoHudTest {
         h.onKey(IoKey.BACK); h.onKey(IoKey.LEFT); assertEquals(6, h.index)
         assertTrue(frames.last()[0].startsWith("SCRIPT 6/6"))
     }
-    @Test fun navigationWrapsAroundBothWays() {
-        val h = hud()
-        repeat(7) { h.onKey(IoKey.RIGHT) }; assertEquals(0, h.index)
-        repeat(7) { h.onKey(IoKey.LEFT) }; assertEquals(0, h.index)
-        val seen = (1..7).map { h.onKey(IoKey.RIGHT); h.index }
-        assertEquals(listOf(1, 2, 3, 4, 5, 6, 0), seen)
+    @Test fun fromACardLeftAndRightAlwaysLandOnAnotherCard() {
+        val h = hud(); h.onKey(IoKey.RIGHT)                       // enter the apps view on NOD
+        val seen = (1..6).map { h.onKey(IoKey.RIGHT); h.index }  // the six cards cycle back to NOD
+        assertEquals(listOf(2, 3, 4, 5, 6, 1), seen)
+        for (i in 1 until IoApps.SIZE) for (delta in listOf(-1, 1))
+            assertTrue("step($i, $delta) left the card range", IoApps.step(i, delta) in 1 until IoApps.SIZE)
     }
-    @Test fun stepWrapIsPure() {
-        assertEquals(6, IoApps.step(0, -1)); assertEquals(0, IoApps.step(6, 1)); assertEquals(3, IoApps.step(3, 7)); assertEquals(4, IoApps.step(3, -6))
+    @Test fun leftFromNodIsScriptAndRightFromScriptIsNod() {
+        assertEquals(6, IoApps.step(1, -1)); assertEquals(1, IoApps.step(6, 1))
+        val h = hud(); h.onKey(IoKey.RIGHT); h.onKey(IoKey.LEFT)
+        assertEquals(6, h.index); assertTrue(frames.last()[0].startsWith("SCRIPT 6/6"))
+        h.onKey(IoKey.RIGHT); assertEquals(1, h.index)
+    }
+    @Test fun homeIsNeverInTheCardCycleAndBackIsTheOnlyWayHome() {
+        val h = hud(); h.onKey(IoKey.LEFT)                        // enter the apps view from the other side
+        assertEquals(6, h.index)
+        repeat(12) { h.onKey(IoKey.LEFT); assertTrue(h.index in 1 until IoApps.SIZE) }
+        h.onKey(IoKey.BACK); assertEquals(0, h.index)
+        h.onKey(IoKey.BACK); assertEquals(0, h.index)             // BACK on Home stays Home
     }
     @Test fun backReturnsToHomeAndOnHomeStaysThere() {
         val h = hud(); h.onKey(IoKey.RIGHT); h.onKey(IoKey.BACK); assertEquals(0, h.index); h.onKey(IoKey.BACK); assertEquals(0, h.index)
@@ -89,5 +100,12 @@ class IoHudTest {
         val data = SampleIoHudData(); val out = mutableListOf<List<String>>()
         val h = IoHud(data) { out += it }; h.start(); repeat(7) { h.onKey(IoKey.RIGHT) }
         assertEquals(8, out.size); assertTrue(out.all { it.size == 7 && it.all { r -> r.length == 26 } })
+    }
+    @Test fun sampleClockReadsTwelveHourTime() {
+        fun at(hour: Int, minute: Int) = SampleIoHudData { LocalDateTime.of(2026, 12, 5, hour, minute) }.time()
+        assertEquals("09:41", at(9, 41)); assertEquals("02:30", at(14, 30))
+        assertEquals("12:05", at(0, 5))      // midnight hour is 12
+        assertEquals("12:00", at(12, 0))     // noon
+        assertEquals("11:59", at(23, 59))
     }
 }

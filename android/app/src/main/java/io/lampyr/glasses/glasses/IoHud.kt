@@ -16,8 +16,9 @@ interface IoHudData {
  * The Home and apps-view state machine. Pure: keys in, 26x7 frames out through [sink]. Every frame goes through
  * [IoGrid.frame] (the screens build with it), so the glasses never see anything but 26x7.
  *
- * Position 0 is Home; LEFT and RIGHT from anywhere move along the seven-position strip and wrap, so pressing a
- * direction on Home *is* entering the apps view. OK on a card draws its header row at once (key-down), then fetches.
+ * Position 0 is Home. LEFT and RIGHT from Home enter the apps view at the card on that side; from a card they
+ * cycle the six cards and wrap, and BACK is the only way back to Home (BYT-787). OK on a card draws its header
+ * row at once (key-down), then fetches.
  */
 class IoHud(private val data: IoHudData, private val sink: (List<String>) -> Unit) {
     var index = 0; private set

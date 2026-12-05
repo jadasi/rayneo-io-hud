@@ -11,9 +11,11 @@ class CharGridRenderer {
     var rows = 7
         private set
     private var first = true
+    private var font = 1
     fun reset() { first = true }
     fun configure(font: Int, width: Int, lines: Int) {
         require(font in 1..2 && width == 100 && lines in 1..7) { "Unsupported effective caption configuration" }
+        this.font = font
         columns = if (font == 1) 26 else 20
         rows = lines
         reset()
@@ -22,8 +24,14 @@ class CharGridRenderer {
     fun content(lines: List<String>): String = (0 until rows).joinToString("\n") { row ->
         fullWidth(lines.getOrNull(row).orEmpty()).take(columns).padEnd(columns, '\u3000')
     }
-    // Upstream measured this workaround at font 2. Applying it at font 1 is unverified on hardware.
-    fun wireText(content: String): String = (if (first) "" else "\u3000") + content
+    /**
+     * The first-row alignment prefix (one U+3000 before the whole frame) was measured upstream at font 2, where a
+     * later refresh renders row 1 one full cell left. At font 1 the rule is unverified on hardware, and the BYT-787
+     * board run of the 26x7 HUD showed clipped top rows plus previous-frame overflow on prefixed refreshes, so
+     * font 1 frames go out clean - every frame, first or refresh - as a plain final frame the surface replaces.
+     * Keep the prefix at font 2 only.
+     */
+    fun wireText(content: String): String = (if (first || font == 1) "" else "\u3000") + content
     fun written() { first = false }
 
     companion object {
