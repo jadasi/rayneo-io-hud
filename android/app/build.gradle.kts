@@ -43,6 +43,23 @@ android {
         buildConfigField("String", "GIT_SHA", "\"$sha\"")
         buildConfigField("String", "BUILD_TIME", "\"${Instant.now()}\"")
     }
+    // Stable debug signing identity (BYT-791): when the gitignored android/secrets.properties
+    // points at a shared debug keystore, every debug build signs with it, so a new build can be
+    // installed over the previous one as an update. Without it, AGP falls back to the build
+    // environment's own ~/.android/debug.keystore, which differs between build sandboxes and
+    // breaks the in-place update ("app not installed" / INSTALL_FAILED_UPDATE_INCOMPATIBLE).
+    val debugKeystore = gatewaySecrets.getProperty("DEBUG_KEYSTORE")?.takeIf { it.isNotBlank() }
+    if (debugKeystore != null) {
+        check(rootProject.file(debugKeystore).isFile) {
+            "DEBUG_KEYSTORE from android/secrets.properties does not exist: $debugKeystore"
+        }
+        signingConfigs.getByName("debug").apply {
+            storeFile = rootProject.file(debugKeystore)
+            storePassword = gatewaySecrets.getProperty("DEBUG_STORE_PASSWORD", "android")
+            keyAlias = gatewaySecrets.getProperty("DEBUG_KEY_ALIAS", "androiddebugkey")
+            keyPassword = gatewaySecrets.getProperty("DEBUG_KEY_PASSWORD", "android")
+        }
+    }
     buildFeatures { buildConfig = true; aidl = true }
     // Keep the small UserService contract beside its implementation.
     sourceSets.getByName("main").aidl.srcDir("src/main/java")
